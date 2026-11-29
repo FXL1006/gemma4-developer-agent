@@ -1,0 +1,94 @@
+{
+  "candidate": {
+    "name": "swe_baseline_agent",
+    "model": "gemma-4-31b-it-qat-w4a16-ct",
+    "adapter": null,
+    "tools": [
+      "run_command",
+      "read_file",
+      "edit_file",
+      "write_file",
+      "get_status",
+      "submit_patch"
+    ],
+    "sampling": {
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "max_output_tokens": 4096,
+      "thinking_budget": 1024,
+      "include_thoughts": false
+    },
+    "evaluation_budget": {
+      "timeout_seconds": 300,
+      "verification_timeout_seconds": 300,
+      "max_tool_calls": 24,
+      "max_time_minutes": 5,
+      "max_turns": 36
+    }
+  },
+  "files": [
+    {
+      "path": "submission/agent.yaml",
+      "sha256": "d3d87d6bb19ce1d9c1b1a084fc97f7b891c8f0a233a7077f6e7128ffcf78c0b4",
+      "official_checksum_match": true
+    },
+    {
+      "path": "submission/configs/sampling.yaml",
+      "sha256": "0f6694b3f9a85f0e797c5c4386b6c7fdfd965c681a01227b3f22bec9ff730092",
+      "official_checksum_match": true
+    },
+    {
+      "path": "submission/eval_config.yaml",
+      "sha256": "c9f802d6bbf8375ad782a8e9278279f1407e2c6d6d21b459691d56eba0c505a9",
+      "official_checksum_match": true
+    },
+    {
+      "path": "submission/prompts/system.md",
+      "sha256": "d5e9bfc5d45de303b925a13dc0d2c273d139dd98b4beba7d20958bd13a0db47c",
+      "official_checksum_match": true
+    }
+  ],
+  "archive": {
+    "path": "submission.zip",
+    "sha256": "e188251a665a39bb359d99f09d6a33e53590a44ea86cdb9930b696ce01d7fccd",
+    "size_bytes": 3725,
+    "integrity_check": "passed",
+    "members_match_source_directory": true,
+    "members": [
+      { "path": "README.md", "size_bytes": 1373 },
+      { "path": "agent.yaml", "size_bytes": 254 },
+      { "path": "configs/sampling.yaml", "size_bytes": 120 },
+      { "path": "eval_config.yaml", "size_bytes": 130 },
+      { "path": "prompts/system.md", "size_bytes": 1848 }
+    ]
+  },
+  "official_validation": {
+    "status": "passed_observed",
+    "evidence_source": "Kaggle notebook cell output",
+    "observed_result": "Candidate directory validation passed"
+  },
+  "evaluation": {
+    "fixed_eight_task_cross_repository_evaluation": "incomplete_old_8192_configuration",
+    "valid_lora_training_status": "aborted_after_1_step_no_adapter_saved",
+    "valid_lora_paired_evaluation": "not_run",
+    "final_config_smoke_test": {
+      "task_id": "requests_6589",
+      "max_output_tokens": 4096,
+      "resolved": false,
+      "exit_code": 1,
+      "tool_calls": 23,
+      "duration_seconds": 276.23,
+      "context_window_error": false
+    },
+    "performance_claim": null
+  },
+  "submission": {
+    "competition": "gemma-4-developer-agent",
+    "file": "submission.zip",
+    "status": "succeeded",
+    "observed_status": "Succeeded",
+    "observed_at_utc": "2026-11-18T14:02:56Z",
+    "public_score": 0.08,
+    "submission_id": null
+  }
+}
